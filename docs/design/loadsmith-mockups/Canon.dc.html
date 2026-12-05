@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loadsmith, standard game-tool look</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#60a5fa}a:hover{color:#93c5fd}
+</style>
+</helmet>
+<div style="width: 960px; height: 600px; box-sizing: border-box; background: #111827; color: #e5e7eb; font-family: 'Inter', system-ui, sans-serif; padding: 24px 30px; display: flex; flex-direction: column; gap: 16px">
+  <div style="display: flex; justify-content: space-between; align-items: center"><div style="font-weight: 700; font-size: 18px">Loadsmith</div><button type="button" style="font: 600 14px 'Inter', sans-serif; background: #3b82f6; color: #fff; border: 0; border-radius: 8px; padding: 9px 14px">Save character</button></div>
+  <div style="display: flex; gap: 8px; font-size: 14px"><span style="background: #1f2937; border-radius: 8px; padding: 6px 12px">Stats</span><span style="background: #3b82f6; border-radius: 8px; padding: 6px 12px">Inventory</span><span style="background: #1f2937; border-radius: 8px; padding: 6px 12px">Equipment</span><span style="background: #1f2937; border-radius: 8px; padding: 6px 12px">Storage</span></div>
+  <div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px">
+    <div style="height: 56px; background: #1f2937; border: 1px solid #374151; border-radius: 6px; font-size: 10px; padding: 4px">Zenith</div><div style="height: 56px; background: #1f2937; border: 1px solid #374151; border-radius: 6px; font-size: 10px; padding: 4px">Terraprisma</div><div style="height: 56px; background: #1f2937; border: 1px solid #374151; border-radius: 6px; font-size: 10px; padding: 4px">Phantasm</div><div style="height: 56px; background: #1f2937; border: 1px solid #374151; border-radius: 6px"></div><div style="height: 56px; background: #1f2937; border: 1px solid #374151; border-radius: 6px"></div><div style="height: 56px; background: #1f2937; border: 1px solid #374151; border-radius: 6px"></div><div style="height: 56px; background: #1f2937; border: 1px solid #374151; border-radius: 6px"></div><div style="height: 56px; background: #1f2937; border: 1px solid #374151; border-radius: 6px"></div><div style="height: 56px; background: #1f2937; border: 1px solid #374151; border-radius: 6px"></div><div style="height: 56px; background: #1f2937; border: 1px solid #374151; border-radius: 6px"></div>
+  </div>
+  <div style="margin-top: auto; font-size: 12px; color: #9ca3af">Sample character.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":960,"height":600}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

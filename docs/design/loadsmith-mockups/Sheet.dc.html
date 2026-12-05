@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Loadsmith equipment, character sheet</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans+SC:wght@500;700;800&amp;family=Alegreya+Sans:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1a1a1a}a:hover{color:#444}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #d9dcdf; color: #1a1a1a; font-family: 'Alegreya Sans', system-ui, sans-serif; padding: 20px 28px; display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; justify-content: space-between; align-items: center">
+    <div style="display: flex; align-items: baseline; gap: 22px">
+      <div style="font-family: 'Alegreya Sans SC', sans-serif; font-weight: 800; font-size: 24px">Loadsmith</div>
+      <nav style="display: flex; gap: 18px; font-size: 16px"><a href="#" style="text-decoration: none">Character</a><a href="#" style="text-decoration: none; font-weight: 700; border-bottom: 2px solid #1a1a1a">Equipment</a><a href="#" style="text-decoration: none">Inventory</a><a href="#" style="text-decoration: none">Storage</a><a href="#" style="text-decoration: none">Extras</a><a href="#" style="text-decoration: none">AI loadout</a></nav>
+    </div>
+    <div style="display: flex; gap: 10px">
+      <button type="button" style="font: 700 15px 'Alegreya Sans', sans-serif; background: #ffffff; color: #1a1a1a; border: 2px solid #1a1a1a; padding: 8px 14px">Make it max</button>
+      <button type="button" style="font: 700 15px 'Alegreya Sans', sans-serif; background: #1a1a1a; color: #ffffff; border: 2px solid #1a1a1a; padding: 8px 14px">Review and download</button>
+    </div>
+  </div>
+
+  <div style="flex: 1; background: #ffffff; border: 2px solid #1a1a1a; padding: 18px 22px; display: grid; grid-template-columns: 250px minmax(0, 1fr) 270px; gap: 20px; min-height: 0">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div style="border: 2px solid #1a1a1a; padding: 8px 10px">
+        <div style="font-family: 'Alegreya Sans SC', sans-serif; font-size: 12px; font-weight: 700">CHARACTER NAME</div>
+        <div style="font-size: 26px; font-weight: 700">Wren</div>
+        <div style="font-size: 14px; color: #444">Journey · melee · saved in 1.4.5.8</div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <div style="border: 2px solid #1a1a1a; text-align: center; padding: 6px 0"><div style="font-family: 'Alegreya Sans SC', sans-serif; font-size: 11px; font-weight: 700">LIFE</div><div style="font-size: 26px; font-weight: 700">500</div></div>
+        <div style="border: 2px solid #1a1a1a; text-align: center; padding: 6px 0"><div style="font-family: 'Alegreya Sans SC', sans-serif; font-size: 11px; font-weight: 700">MANA</div><div style="font-size: 26px; font-weight: 700">200</div></div>
+        <div style="border: 2px solid #1a1a1a; text-align: center; padding: 6px 0"><div style="font-family: 'Alegreya Sans SC', sans-serif; font-size: 11px; font-weight: 700">DEFENSE</div><div style="font-size: 26px; font-weight: 700">96</div></div>
+      </div>
+      <div style="border: 2px solid #1a1a1a; padding: 8px 10px; font-size: 14px; display: flex; flex-direction: column; gap: 4px">
+        <div style="font-family: 'Alegreya Sans SC', sans-serif; font-size: 12px; font-weight: 700">PERMANENT BOOSTERS</div>
+        <div>☑ Vital Crystal ☑ Arcane Crystal</div><div>☑ Aegis Fruit ☑ Ambrosia</div><div>☑ Galaxy Pearl ☑ Gummy Worm</div><div>☑ Demon Heart ☑ Torch God's Favor</div><div>☑ Artisan Loaf ☑ Minecart Upgrade Kit</div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; gap: 6px; font-size: 14px; font-weight: 700"><span style="border: 2px solid #1a1a1a; background: #1a1a1a; color: #fff; padding: 4px 12px">Loadout 1</span><span style="border: 2px solid #1a1a1a; padding: 4px 12px">Loadout 2</span><span style="border: 2px solid #1a1a1a; padding: 4px 12px">Loadout 3</span></div>
+      <div style="display: grid; grid-template-columns: 70px minmax(0, 1fr) minmax(0, 0.7fr) minmax(0, 0.6fr); font-size: 14px; border: 2px solid #1a1a1a">
+        <div style="padding: 6px 8px; border-bottom: 2px solid #1a1a1a; font-family: 'Alegreya Sans SC', sans-serif; font-weight: 700; font-size: 12px">SLOT</div><div style="padding: 6px 8px; border-bottom: 2px solid #1a1a1a; font-family: 'Alegreya Sans SC', sans-serif; font-weight: 700; font-size: 12px">EQUIPPED</div><div style="padding: 6px 8px; border-bottom: 2px solid #1a1a1a; font-family: 'Alegreya Sans SC', sans-serif; font-weight: 700; font-size: 12px">VANITY</div><div style="padding: 6px 8px; border-bottom: 2px solid #1a1a1a; font-family: 'Alegreya Sans SC', sans-serif; font-weight: 700; font-size: 12px">DYE</div>
+        <div style="padding: 6px 8px; border-bottom: 1px solid #bbb; color: #444">Head</div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb; font-weight: 700">Solar Flare Helmet</div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb">—</div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb">Solar Dye</div>
+        <div style="padding: 6px 8px; border-bottom: 1px solid #bbb; color: #444">Body</div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb; font-weight: 700">Solar Flare Breastplate</div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb">—</div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb">Solar Dye</div>
+        <div style="padding: 6px 8px; border-bottom: 2px solid #1a1a1a; color: #444">Legs</div><div style="padding: 6px 8px; border-bottom: 2px solid #1a1a1a; font-weight: 700">Solar Flare Leggings</div><div style="padding: 6px 8px; border-bottom: 2px solid #1a1a1a">—</div><div style="padding: 6px 8px; border-bottom: 2px solid #1a1a1a">Solar Dye</div>
+        <div style="padding: 6px 8px; border-bottom: 1px solid #bbb; color: #444">Acc 1</div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb; font-weight: 700">Celestial Shell <span style="font-weight: 400; color: #444">· Warding</span></div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb">—</div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb">—</div>
+        <div style="padding: 6px 8px; border-bottom: 1px solid #bbb; color: #444">Acc 2</div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb; font-weight: 700">Fire Gauntlet <span style="font-weight: 400; color: #444">· Warding</span></div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb">—</div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb">—</div>
+        <div style="padding: 6px 8px; border-bottom: 1px solid #bbb; color: #444">Acc 3</div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb; font-weight: 700">Destroyer Emblem <span style="font-weight: 400; color: #444">· Warding</span></div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb">—</div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb">—</div>
+        <div style="padding: 6px 8px; border-bottom: 1px solid #bbb; color: #444">Acc 4</div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb; font-weight: 700">Celestial Starboard <span style="font-weight: 400; color: #444">· Warding</span></div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb">—</div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb">—</div>
+        <div style="padding: 6px 8px; border-bottom: 1px solid #bbb; color: #444">Acc 5</div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb; font-weight: 700">Ankh Shield <span style="font-weight: 400; color: #444">· Warding</span></div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb">—</div><div style="padding: 6px 8px; border-bottom: 1px solid #bbb">—</div>
+        <div style="padding: 6px 8px; color: #444">Acc 6–7</div><div style="padding: 6px 8px; font-weight: 700">Master Ninja Gear · Avenger Emblem</div><div style="padding: 6px 8px">—</div><div style="padding: 6px 8px">—</div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div style="border: 2px solid #1a1a1a; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+        <div style="font-family: 'Alegreya Sans SC', sans-serif; font-size: 12px; font-weight: 700">EDITING · ACC 1</div>
+        <div style="font-size: 22px; font-weight: 700">Celestial Shell</div>
+        <label style="display: flex; flex-direction: column; gap: 3px; font-size: 14px">Modifier<select style="font: 15px 'Alegreya Sans', sans-serif; padding: 7px; border: 2px solid #1a1a1a; background: #fff"><option>Warding (+4 defense)</option></select></label>
+        <button type="button" style="font: 700 14px 'Alegreya Sans', sans-serif; background: #ffffff; border: 2px solid #1a1a1a; padding: 8px">Change item</button>
+      </div>
+      <div style="border: 2px solid #1a1a1a; padding: 10px 12px; font-size: 14px; display: flex; flex-direction: column; gap: 4px">
+        <div style="font-family: 'Alegreya Sans SC', sans-serif; font-size: 12px; font-weight: 700">HOOK · MOUNT · PET</div>
+        <div>Hook: Lunar Hook</div><div>Mount: Cosmic Car Key</div><div>Pet: Suspicious Grinning Eye</div>
+      </div>
+      <div style="margin-top: auto; font-size: 12px; color: #444">Item names only, no game art. Sample character.</div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
