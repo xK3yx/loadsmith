@@ -1,6 +1,6 @@
 # Loadsmith Phase 1: Foundations Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use anthropic-skills:lean-plan-execution with superpowers:executing-plans: do the tasks yourself in this session, one at a time, no implementer subagents. Before the PR, run one realistic end-to-end check (see CLAUDE.md, Working lean). Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Lay the ground for the full editor without changing what players see. That means real test characters in CI, an edit model (edits, undo, diff, slot rules, warning states), slot-category data, new characters patched from a blank template, and a faster first paint.
 

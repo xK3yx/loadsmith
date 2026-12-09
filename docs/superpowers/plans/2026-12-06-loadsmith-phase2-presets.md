@@ -1,6 +1,6 @@
 # Loadsmith Phase 2: "Make it max" Presets Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use anthropic-skills:lean-plan-execution with superpowers:executing-plans: do the tasks yourself in this session, one at a time, no implementer subagents. Before the PR, run one realistic end-to-end check (see CLAUDE.md, Working lean). Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** One click builds the most powerful character for a class, valid for the character's game version. Built-in presets are written as `loadsmith/1` loadouts, have per-item fallbacks for older versions, go through the existing `applyLoadout`, and are checked weekly.
 
