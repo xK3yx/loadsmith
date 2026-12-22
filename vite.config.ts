@@ -25,6 +25,8 @@ export default defineConfig({
   // Served from https://<user>.github.io/loadsmith/ on GitHub Pages.
   base: '/loadsmith/',
   plugins: [react(), contentSecurityPolicy()],
+  // Blank character templates (src/data/templates/).
+  assetsInclude: ['**/*.plr'],
   // The game data (about 6,000 items and their research amounts) is bundled
   // so nothing is fetched at run time; it makes one ~1.2 MB (~260 KB gzipped) file.
   build: { chunkSizeWarningLimit: 1600 },

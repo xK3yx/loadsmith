@@ -11,6 +11,8 @@ coverage/
 *.bak
 # Throwaway test characters are the only exception.
 !tests/fixtures/**/*.plr
+# And the blank character new characters are made from (a copy of a fixture).
+!src/data/templates/*.plr
 
 # Local test saves (personal characters). Never commit anything from here.
 tests/local/

@@ -24,7 +24,7 @@ A player goes from "best character for this update" to a finished file in about 
 | Encryption | Web Crypto AES-CBC (built into every browser) | Same scheme Terraria uses, PKCS7 padding included |
 | Hosting | GitHub Pages, deployed by GitHub Actions on every push to main | Free and tied to the repo |
 | Platforms | PC saves only (Windows, Mac, Linux, Steam and GOG) | Mobile and console saves use different formats |
-| Editing model | Patch an existing character, never build one from scratch | Keeps appearance, research and everything we don't touch |
+| Editing model | Patch an existing character, or the shipped blank template for new characters; never build from scratch | Keeps appearance, research and everything we don't touch |
 | Write version | Write the file back in the version it was loaded as | Never invent fields a newer version expects |
 | AI | A copyable prompt, no AI API | Free, works with any model, refreshes itself each update |
 | License | MS-PL for the repo (see Save format) | Required by the TEdit code we port |
