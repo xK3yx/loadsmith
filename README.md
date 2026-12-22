@@ -82,7 +82,7 @@ npm run dev
 | `npm run typecheck` | TypeScript |
 | `npm run lint` | oxlint |
 | `npm run build` | Production build in `dist/`, with the security policy |
-| `npm run sync-data -- --ref master` | Pulls TEdit's game data (after a Terraria update) |
+| `npm run sync-data -- --ref HEAD` | Pulls TEdit's game data (after a Terraria update) |
 | `npm run sync-research` | Pulls Journey research amounts from the wiki |
 | `npm run check-fixtures` | Checks the test characters CI needs |
 

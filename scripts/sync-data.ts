@@ -5,7 +5,8 @@
 // validates and trims them, and writes src/data/tedit/.
 //
 //   --ref <ref>  Resolve <ref> (branch, tag or sha) to a commit, sync from it
-//                and update the pin. Use `--ref master` after a Terraria update.
+//                and update the pin. Use `--ref HEAD` (the tip of the repository's
+//                default branch, as GitHub reports it) after a Terraria update.
 //   --check      Don't write anything. Exit 1 if the files would change.
 //                Used by the weekly version check in CI.
 //

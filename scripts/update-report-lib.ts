@@ -1,5 +1,5 @@
 // Builds the weekly update pull request description from the game data
-// before and after `npm run sync-data -- --ref master`. Pure functions, so
+// before and after `npm run sync-data -- --ref HEAD`. Pure functions, so
 // tests can run them on made-up data; update-report.ts does the reading and
 // the GitHub API call.
 

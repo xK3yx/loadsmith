@@ -1,4 +1,4 @@
-# Weekly: sync TEdit's game data from master, run the checks, and open (or
+# Weekly: sync TEdit's game data from its default branch, run the checks, and open (or
 # update) one pull request describing what needs a person: new weapons with
 # no class, modifiers with no rule, renamed items, and changes to TEdit's
 # player save code since the commit src/format/ is ported from.
@@ -45,8 +45,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/before"
           cp src/data/tedit/items.json scripts/tedit-source.json "$RUNNER_TEMP/before/"
 
-      - name: Sync from TEdit master
-        run: npm run sync-data -- --ref master
+      - name: Sync from TEdit
+        run: npm run sync-data -- --ref HEAD
 
       - name: See whether anything changed
         id: diff
@@ -89,7 +89,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
           git add -A src/data scripts/tedit-source.json
-          git commit -m "Sync game data from TEdit master"
+          git commit -m "Sync game data from TEdit"
           git push --force origin "$BRANCH"
           title="Update game data from TEdit"
           if [ "${{ steps.checks.outputs.ok }}" != "true" ]; then title="$title (tests fail)"; fi
