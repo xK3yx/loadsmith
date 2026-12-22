@@ -49,13 +49,18 @@ export function canPlace(c: PlayerCharacter, ref: SlotRef, item: PlacedItem, sav
   if (!itemExistsIn(item.netId, saveVersion)) {
     return no(`${record.name} is newer than Terraria ${gameVersionName(saveVersion)}, this character's version.`)
   }
-  if (!Number.isInteger(item.stack) || item.stack < 1) return no('The amount must be a whole number of at least 1.')
-  if (SINGLE_AREAS.has(ref.area) && item.stack !== 1) return no('This slot holds one item.')
-  const max = maxStackFor(record).max
-  if (item.stack > max) return no(`The most this item stacks to is ${max}.`)
+  const amount = checkAmount(ref, record, item.stack)
+  if (!amount.ok) return amount
   const prefix = checkPrefix(item.prefix, record, saveVersion)
   if (!prefix.ok && prefix.severity === 'error') return no(prefix.message)
   return fitsArea(c, ref, record, saveVersion)
+}
+
+export function checkAmount(ref: SlotRef, item: ItemRecord, stack: number): Verdict {
+  if (!Number.isInteger(stack) || stack < 1) return no('The amount must be a whole number of at least 1.')
+  if (SINGLE_AREAS.has(ref.area) && stack !== 1) return no('This slot holds one item.')
+  const max = maxStackFor(item).max
+  return stack > max ? no(`The most this item stacks to is ${max}.`) : { ok: true }
 }
 
 function fitsArea(c: PlayerCharacter, ref: SlotRef, item: ItemRecord, saveVersion: number): Verdict {
