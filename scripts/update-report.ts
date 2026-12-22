@@ -2,7 +2,7 @@
 //
 // Writes the weekly update pull request description. <dir> holds copies of
 // src/data/tedit/items.json and the old scripts/tedit-source.json taken
-// before `npm run sync-data -- --ref master`; the new data is read from the
+// before `npm run sync-data -- --ref HEAD`; the new data is read from the
 // repo. Compares TEdit's player save code between the commit src/format/ is
 // ported from (playerCode in scripts/tedit-source.json) and the new data
 // commit through GitHub's API, using GITHUB_TOKEN when set.
