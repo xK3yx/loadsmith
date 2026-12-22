@@ -1,8 +1,9 @@
 // App state for the four steps. Pure, so it's tested without a browser.
 
 import type { PlayerCharacter } from '../format/index.ts'
-import { type Loadout, type SchemaIssue, parseLoadoutText } from '../loadout/index.ts'
-import { DEFAULT_CHOICES, PERFECT_GEAR_LOADOUT, type PromptChoices } from './logic/prompt.ts'
+import { type Loadout, type SchemaIssue, parseLoadoutText } from '../loadout/schema.ts'
+import { DEFAULT_CHOICES, PERFECT_GEAR_LOADOUT } from './logic/defaults.ts'
+import type { PromptChoices } from './logic/prompt.ts'
 
 export type Step = 1 | 2 | 3 | 4
 

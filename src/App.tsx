@@ -3,12 +3,15 @@
 // nothing is uploaded and there are no analytics.
 
 import { useReducer, useState } from 'react'
-import { EditStep } from './ui/EditStep.tsx'
+import { loadGameData, once, useLoaded } from './data/load.ts'
 import { LoadStep } from './ui/LoadStep.tsx'
-import { PreviewStep } from './ui/PreviewStep.tsx'
-import { PromptStep } from './ui/PromptStep.tsx'
-import { characterSummary, loadCharacterFile } from './ui/logic/character.ts'
 import { type State, type Step, initialState, reducer } from './ui/state.ts'
+
+/** The screens and file reading that need the game data. */
+const loadGame = once(async () => {
+  await loadGameData()
+  return import('./ui/game.ts')
+})
 
 const STEP_NAMES: Record<Step, string> = { 1: 'Your character', 2: 'Get the prompt', 3: 'Paste and edit', 4: 'Check and download' }
 
@@ -23,10 +26,14 @@ export default function App() {
   const [busy, setBusy] = useState(false)
   const [confirming, setConfirming] = useState(false)
   const character = s.file?.character
+  // A character can only be loaded through `game`, so it's there whenever one is.
+  const { value: game, load } = useLoaded(loadGame)
+  const summary = character && game?.characterSummary(character)
 
   async function onFile(file: File) {
     setBusy(true)
     try {
+      const { loadCharacterFile } = await load()
       const r = await loadCharacterFile(file.name, new Uint8Array(await file.arrayBuffer()))
       if (r.ok) dispatch({ type: 'loaded', name: file.name, character: r.character })
       else dispatch({ type: 'loadFailed', message: r.message })
@@ -41,7 +48,7 @@ export default function App() {
     dispatch({ type: 'go', step })
     window.scrollTo?.({ top: 0 })
   }
-  const notice = character ? characterSummary(character).outdatedNotice : undefined
+  const notice = summary?.outdatedNotice
 
   return (
     <div className="app">
@@ -115,7 +122,7 @@ export default function App() {
         )}
         {s.step === 1 && (
           <LoadStep
-            character={character}
+            summary={summary}
             error={s.loadError}
             busy={busy}
             onFile={onFile}
@@ -123,11 +130,11 @@ export default function App() {
             onPerfect={() => dispatch({ type: 'perfect' })}
           />
         )}
-        {s.step === 2 && character && (
-          <PromptStep character={character} choices={s.choices} onChoices={(c) => dispatch({ type: 'choices', choices: c })} onNext={() => go(3)} />
+        {s.step === 2 && character && game && (
+          <game.PromptStep character={character} choices={s.choices} onChoices={(c) => dispatch({ type: 'choices', choices: c })} onNext={() => go(3)} />
         )}
-        {s.step === 3 && character && (
-          <EditStep
+        {s.step === 3 && character && game && (
+          <game.EditStep
             character={character}
             pasted={s.pasted}
             loadout={s.loadout}
@@ -138,8 +145,8 @@ export default function App() {
             onNext={() => go(4)}
           />
         )}
-        {s.step === 4 && character && s.loadout && (
-          <PreviewStep character={character} loadout={s.loadout} fileName={s.file?.name} quick={s.quick} onBack={() => go(s.quick ? 1 : 3)} />
+        {s.step === 4 && character && s.loadout && game && (
+          <game.PreviewStep character={character} loadout={s.loadout} fileName={s.file?.name} quick={s.quick} onBack={() => go(s.quick ? 1 : 3)} />
         )}
       </main>
 

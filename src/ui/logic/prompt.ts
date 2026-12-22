@@ -21,8 +21,6 @@ export interface PromptChoices {
   bestModifiers: boolean
 }
 
-export const DEFAULT_CHOICES: PromptChoices = { goal: 'bosses', bestModifiers: true }
-
 export const CLASS_LABELS: Record<PromptClass, string> = {
   melee: 'Melee',
   ranged: 'Ranged',
@@ -102,4 +100,4 @@ export function buildPrompt(c: PromptChoices, p: PlayerCharacter): string {
 }
 
 /** The loadout behind "Just make my gear perfect": reforge everything, change nothing else. */
-export const PERFECT_GEAR_LOADOUT = { schema: 'loadsmith/1', best_modifiers: true } as const
+export { DEFAULT_CHOICES, PERFECT_GEAR_LOADOUT } from './defaults.ts'

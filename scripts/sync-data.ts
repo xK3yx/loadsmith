@@ -25,6 +25,7 @@ import {
   findRenames,
   formatJson,
   mergeRenames,
+  slimItems,
   transform,
 } from './sync-data-lib.ts'
 
@@ -100,6 +101,7 @@ async function main(): Promise<void> {
     fresh.set(file, data)
     outputs.set(file, formatJson(data))
   }
+  outputs.set('items.min.json', formatJson(slimItems(fresh.get('items.json') as ItemRecord[])))
   outputs.set('SOURCE.md', sourceMd(pin))
 
   // Renamed items keep their old names as aliases for older saves.

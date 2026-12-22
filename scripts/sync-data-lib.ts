@@ -135,6 +135,11 @@ export function transformVersions(raw: unknown): VersionsRecord {
 }
 
 /** Stable JSON: one record per line for arrays, so diffs stay readable. */
+/** items.min.json, which the app bundles: the usual max stack is left out. */
+export function slimItems(items: readonly ItemRecord[]): Partial<ItemRecord>[] {
+  return items.map(({ maxStack, ...rest }) => (maxStack === 9999 ? rest : { ...rest, maxStack }))
+}
+
 export function formatJson(value: unknown): string {
   if (Array.isArray(value)) return `[\n${value.map((v) => `  ${JSON.stringify(v)}`).join(',\n')}\n]\n`
   return `${JSON.stringify(value, null, 2)}\n`

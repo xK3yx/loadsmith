@@ -1,8 +1,7 @@
 // Step 1: drop in a .plr file and see the character.
 
 import { useRef, useState } from 'react'
-import type { PlayerCharacter } from '../format/index.ts'
-import { characterSummary } from './logic/character.ts'
+import type { CharacterSummary } from './logic/character.ts'
 import { PLAYERS_FOLDERS } from './logic/download.ts'
 
 export function FolderList() {
@@ -19,14 +18,14 @@ export function FolderList() {
 }
 
 export function LoadStep({
-  character,
+  summary: s,
   error,
   busy,
   onFile,
   onNext,
   onPerfect,
 }: {
-  character?: PlayerCharacter
+  summary?: CharacterSummary
   error?: string
   busy: boolean
   onFile: (file: File) => void
@@ -38,7 +37,7 @@ export function LoadStep({
 
   const drop = (
     <div
-      className={`dropzone${over ? ' over' : ''}${character ? ' small' : ''}`}
+      className={`dropzone${over ? ' over' : ''}${s ? ' small' : ''}`}
       onDragOver={(e) => {
         e.preventDefault()
         setOver(true)
@@ -51,7 +50,7 @@ export function LoadStep({
         if (f) onFile(f)
       }}
     >
-      <p className="drop-title">{character ? 'Drop a different character here' : 'Drop your character file here'}</p>
+      <p className="drop-title">{s ? 'Drop a different character here' : 'Drop your character file here'}</p>
       <p className="muted">A .plr file. It stays on your computer; nothing is uploaded.</p>
       <button type="button" onClick={() => input.current?.click()} disabled={busy}>
         {busy ? 'Reading…' : 'Choose file'}
@@ -72,7 +71,7 @@ export function LoadStep({
     </div>
   )
 
-  if (!character) {
+  if (!s) {
     return (
       <section aria-labelledby="step1">
         <h2 id="step1">Load your character</h2>
@@ -95,7 +94,6 @@ export function LoadStep({
     )
   }
 
-  const s = characterSummary(character)
   return (
     <section aria-labelledby="step1">
       <h2 id="step1">Your character</h2>

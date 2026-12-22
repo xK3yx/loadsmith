@@ -3,11 +3,14 @@
 
 import { type Suggestion, normalizeName, suggest } from './fuzzy.ts'
 import { ALIAS_RULES } from './rules/index.ts'
-import itemsJson from './tedit/items.json'
+import itemsJson from './tedit/items.min.json'
 import type { ItemRecord } from './types.ts'
 import { maxItemId } from './versions.ts'
 
-export const ITEMS: readonly ItemRecord[] = itemsJson as ItemRecord[]
+// items.min.json leaves out the usual max stack of 9999.
+export const ITEMS: readonly ItemRecord[] = (itemsJson as (Omit<ItemRecord, 'maxStack'> & { maxStack?: number })[]).map(
+  (item) => ({ maxStack: 9999, ...item }),
+)
 
 const byId = new Map<number, ItemRecord>()
 const byKey = new Map<string, ItemRecord>()
