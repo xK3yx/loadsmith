@@ -80,6 +80,10 @@ jobs:
           --tests-ok "${{ steps.checks.outputs.ok }}"
           --out "$RUNNER_TEMP/body.md"
 
+      - name: List new items with no slot category
+        if: steps.diff.outputs.changed == 'true'
+        run: npm run --silent check-categories -- --before "$RUNNER_TEMP/before" >> "$RUNNER_TEMP/body.md"
+
       - name: Open or update the pull request
         if: steps.diff.outputs.changed == 'true'
         env:

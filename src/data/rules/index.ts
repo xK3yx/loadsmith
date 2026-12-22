@@ -9,6 +9,7 @@ import bestPrefixesJson from './best-prefixes.json'
 import prefixGroupsJson from './prefix-groups.json'
 import researchJson from './research.json'
 import researchOverridesJson from './research-overrides.json'
+import slotCategoriesJson from './slot-categories.json'
 import stacksJson from './stacks.json'
 import thrownJson from './thrown.json'
 import weaponClassesJson from './weapon-classes.json'
@@ -110,3 +111,21 @@ export const STACK_RULES = StacksSchema.parse(stacksJson)
 export const ALIAS_RULES = AliasesSchema.parse(aliasesJson)
 export const RESEARCH_RULES = ResearchSchema.parse(researchJson)
 export const RESEARCH_OVERRIDES = ResearchOverridesSchema.parse(researchOverridesJson).entries
+
+const itemIds = z.array(z.number().int().positive())
+const SlotCategoriesSchema = z.object({
+  dye: itemIds,
+  hairDye: itemIds,
+  hook: itemIds,
+  pet: itemIds,
+  lightPet: itemIds,
+  minecart: itemIds,
+  mount: itemIds,
+  ammo: itemIds,
+  coin: itemIds,
+  potion: itemIds,
+  tool: itemIds,
+  vanity: itemIds,
+})
+export const SLOT_CATEGORIES = SlotCategoriesSchema.parse(slotCategoriesJson)
+export type SlotCategory = keyof typeof SLOT_CATEGORIES

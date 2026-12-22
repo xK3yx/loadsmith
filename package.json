@@ -14,6 +14,7 @@
     "test:watch": "vitest",
     "sync-data": "node scripts/sync-data.ts",
     "sync-research": "node scripts/sync-research.ts",
+    "check-categories": "node scripts/check-categories.ts",
     "check-fixtures": "node scripts/check-fixtures.ts",
     "update-report": "node scripts/update-report.ts"
   },
